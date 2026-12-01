@@ -2,9 +2,9 @@
 
 | Run   | Date | Time zone| AZ | Public Subnet | Private IPv4 | VPC ID | Instance ID | PublicIPv4 | DNS | Screenshot | Terminated? |
 |----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|
-| 1     | 11.29.2026   | PDT     | us-east-1a | subnet-0d5c219ef3f9e0ab3  | 10.196.1.113 | vpc-0e5e6f571d4206b45 |  i-001e9258ad2b4978c | 44.192.109.124 | ec2-44-192-109-124.compute-1.amazonaws.com | [public_subnet_a.jpg](public_subnet_a.jpg)  | Yes  |
-| 2    | 11.29.2026   | PDT     | us-east-1b| subnet-01595c836a39c47a2  |10.196.2.231  | vpc-0e5e6f571d4206b45  |  i-0b01e0c7e43c70b7a     |  44.202.9.73  | ec2-44-202-9-73.compute-1.amazonaws.com  | [public_subnet_b.jpg](public_subnet_b.jpg)    | Yes  |
-| 3     |11.29.2026   | PDT     | us-east-1c | subnet-0d159ff5122329d10| 10.196.3.139   |vpc-0e5e6f571d4206b45 | i-0688e73d1e43396de | 3.81.224.91 |   ec2-3-81-224-91.compute-1.amazonaws.com |[public_subnet_c.jpg](public_subnet_c.jpg)  | Yes  |
+| 1     | 11.29.2026   | PDT     | us-east-1a | subnet-0d5c219ef3f9e0ab3  | 10.196.1.113 | vpc-0e5e6f571d4206b45 |  i-001e9258ad2b4978c | 44.192.109.124 | ec2-44-192-109-124.compute-1.amazonaws.com | [public_subnet_a.jpg](screenshots/public_subnet_a.jpg)  | Yes  |
+| 2    | 11.29.2026   | PDT     | us-east-1b| subnet-01595c836a39c47a2  |10.196.2.231  | vpc-0e5e6f571d4206b45  |  i-0b01e0c7e43c70b7a     |  44.202.9.73  | ec2-44-202-9-73.compute-1.amazonaws.com  | [public_subnet_b.jpg](screenshots/public_subnet_b.jpg)    | Yes  |
+| 3     |11.29.2026   | PDT     | us-east-1c | subnet-0d159ff5122329d10| 10.196.3.139   |vpc-0e5e6f571d4206b45 | i-0688e73d1e43396de | 3.81.224.91 |   ec2-3-81-224-91.compute-1.amazonaws.com |[public_subnet_c.jpg](screenshots/public_subnet_c.jpg)  | Yes  |
 
 **Evidence tables for activities**
 
