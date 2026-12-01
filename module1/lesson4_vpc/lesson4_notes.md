@@ -1,0 +1,3 @@
+**How I put each EC2 in a different subnet:**
+
+I put each EC2 in a different subnet by first mapping out my main network, public subnets, and private subnets. I had a visual breakdown of where each IP should go, so that enabled me to make sure everything fell within my main network and didn't overlap before I launched. Once I went into AWS, I clicked "VPC and more" and manually assigned the IPs for each subnet. This is important because if you let AWS auto-create the subnets for you, it does not always choose organized numbers and doesn't have as clean of a breakdown as when you do it by hand. Keeping track of the CIDR number is very important for CIDRs /24 to /31, as it tells you how many increments to divide each subnet by. 

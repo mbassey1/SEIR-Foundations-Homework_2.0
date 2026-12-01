@@ -1,0 +1,24 @@
+Region: us-east-1
+
+Main Network 10.196.0.0/16
+
+Public 
+us-east-1A. 10.196.1.0/24
+us-east-1B. 10.196.2.0/24
+us-east-1C. 10.196.3.0/24
+
+Private 1 
+us-east-1A. 10.196.11.0/24
+us-east-1B. 10.196.12.0/24
+us-east-1C. 10.196.13.0/24
+
+Private 2
+us-east-1A. 10.196.21.0/24
+us-east-1B. 10.196.22.0/24
+us-east-1C. 10.196.23.0/24
+
+**Why I designed it this way:**
+I designed my VPC this way because it gives me a clean, scalable, and highly available three-tier architecture spread across three Availability Zones. Separating public, private-1, and private-2 subnets lets me isolate internet-facing resources (load balancers, bastion hosts) from application servers and from databases, so I can apply different route tables, security groups, and NACLs to each tier. 
+The /16 CIDR number represents the VPC itself. The /24 CIDR number represents a block of 256 total IP addresses (2^(32−24)) within the VPC, one per tier per AZ.
+Out of this design, there are 251 AWS usable addresses because reserves the first four IPs and the last IP in every subnet.
+I can tell the tier from an IP by the third octet. I can tell the AZ from an IP by the last digit of the third octet. 
