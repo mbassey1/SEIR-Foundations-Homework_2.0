@@ -116,3 +116,8 @@ I would add AZs in the build_items function, since that is where each task's sum
 Question 3: Why does the script save vpc-jira-import.json after every ticket, not once at the end?
 
 Saving after every ticket makes the file a crash-safe record, so if the run dies partway through, it still shows exactly which keys were created and how far the import got. It also keeps the run-once guard in place from the very first write, since the file is saved before the Epic is created and therefore blocks a duplicate import even after a mid-run failure. A save-only-at-the-end design would lose that record on any interruption and would allow the same plan to be imported twice.
+
+
+**BAM 7.7 Questions:**
+
+At first <aws stst get-caller-identity> wasn't working. I found out I needed to login into AWS again because even though the instance is in my account, the instance itself doesn't know my account until I introduce them to each other. I am in GitBash.
