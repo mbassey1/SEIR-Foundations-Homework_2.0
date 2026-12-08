@@ -116,15 +116,3 @@ I would add AZs in the build_items function, since that is where each task's sum
 Question 3: Why does the script save vpc-jira-import.json after every ticket, not once at the end?
 
 Saving after every ticket makes the file a crash-safe record, so if the run dies partway through, it still shows exactly which keys were created and how far the import got. It also keeps the run-once guard in place from the very first write, since the file is saved before the Epic is created and therefore blocks a duplicate import even after a mid-run failure. A save-only-at-the-end design would lose that record on any interruption and would allow the same plan to be imported twice.
-
-**Evidence tables for instances:**
-
-| Run   | Date | Time zone| AZ | Public Subnet | Private IPv4 | VPC ID | Instance ID | PublicIPv4 | DNS | Screenshot | Terminated? |
-|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|
-| 1     | DATE   | PDT     | us-east-1a | subnet-0d5c219ef3f9e0ab3  | 10.196.1.113 | vpc-0e5e6f571d4206b45 |  i-001e9258ad2b4978c | 44.192.109.124 | ec2-44-192-109-124.compute-1.amazonaws.com | - | Yes  |
-| 2    |  Date   | PDT     | us-east-1b| subnet-01595c836a39c47a2  |10.196.2.231  | vpc-0e5e6f571d4206b45  |  i-0b01e0c7e43c70b7a     |  44.202.9.73  | ec2-44-202-9-73.compute-1.amazonaws.com  |  -   | Yes  |
-| 3     | Date | PDT     | us-east-1c | subnet-0d159ff5122329d10| 10.196.3.139   |vpc-0e5e6f571d4206b45 | i-0688e73d1e43396de | 3.81.224.91 |   ec2-3-81-224-91.compute-1.amazonaws.com | -   | Yes  |
-| 4     | Date | PDT     | us-east-1c | subnet-0d159ff5122329d10| 10.196.3.139   |vpc-0e5e6f571d4206b45 | i-0688e73d1e43396de | 3.81.224.91 |   ec2-3-81-224-91.compute-1.amazonaws.com | -   | Yes  |
-| 5     | Date | PDT     | us-east-1c | subnet-0d159ff5122329d10| 10.196.3.139   |vpc-0e5e6f571d4206b45 | i-0688e73d1e43396de | 3.81.224.91 |   ec2-3-81-224-91.compute-1.amazonaws.com | -   | Yes  |
-| 6     | Date | PDT     | us-east-1c | subnet-0d159ff5122329d10| 10.196.3.139   |vpc-0e5e6f571d4206b45 | i-0688e73d1e43396de | 3.81.224.91 |   ec2-3-81-224-91.compute-1.amazonaws.com | -   | Yes  |
-| 7     | Date | PDT     | us-east-1c | subnet-0d159ff5122329d10| 10.196.3.139   |vpc-0e5e6f571d4206b45 | i-0688e73d1e43396de | 3.81.224.91 |   ec2-3-81-224-91.compute-1.amazonaws.com | -   | Yes  |
