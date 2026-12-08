@@ -120,4 +120,4 @@ Saving after every ticket makes the file a crash-safe record, so if the run dies
 
 **BAM 7.7 Questions:**
 
-At first <aws stst get-caller-identity> wasn't working. I found out I needed to login into AWS again because even though the instance is in my account, the instance itself doesn't know my account until I introduce them to each other. I am in GitBash.
+At first < aws stst get-caller-identity > wasn't working. I found out I needed to login into AWS again because even though the instance is in my account, the instance itself doesn't know my account until I introduce them to each other. I am in GitBash.
