@@ -6,4 +6,4 @@
 | BAM_7.4 | Private tiers added to your Section 5 VPC; Resource map shows all 9 subnets; deleted afterwards | [BAM_7.4.jpg](screenshots/BAM_7.4.jpg)  | Yes  |
 | BAM_7.5 | Teardown ticket due 12/1, account checked, ticket Done | [BAM_7.5.jpg](screenshots/BAM_7.5.jpg)  | Yes |
 | BAM_7.6 | vpc_to_jira.py creates your epic + tasks in SEIR-NetCode_YourNameHere, run once | [BAM_7.6.jpg](screenshots/BAM_7.6.jpg)  | Yes |
-| BAM_7.7 | readme.md Steps 0–3: tools checked, bash -n passes | screenshots/BAM_7.7.jpg | Yes / No |
+| BAM_7.7 | readme.md Steps 0–3: tools checked, bash -n passes | screenshots/BAM_7.7.jpg | Yes |
