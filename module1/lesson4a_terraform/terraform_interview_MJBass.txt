@@ -1,0 +1,113 @@
+TERRAFORM INTERVIEW QUIZ — MJ Bass
+Spotter: John Walker
+Teammates I worked with this week: T. Hasan Johnson 
+
+Q1: What is infrastructure as code, and what problem does Terraform solve that clicking in the AWS console doesn't?
+Answer: Infrastructure as code means writing your desired infrastructure state as code instead of clicking around in a console. Terraform solves the core problems that console clicking creates: it's not reproducible, not reviewable, not versionable, and it can't tell you what your infrastructure actually looks like right now. 
+Terraform describes resources in configuration files and uses state to map configuration to real resources, so changes become plannable, reviewable, and repeatable.
+Worked with: T. Hasan Johnson
+Sources: Terraform Developer Docs
+Doc Link: https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code 
+
+Q2: Walk me through IPAD: what do terraform init, plan, apply, and destroy each do? 
+Which of them change real infrastructure?
+Answer: init initializes the working directory, downloads providers and modules, and doesn't touch infrastructure. 
+plan is a dry run that compares configuration against state and calculates the actions to take, also without changing real resources. 
+apply is what actually calls cloud APIs to create, modify, or delete resources. 
+destroy is essentially an apply in reverse that deletes everything managed in state. So only apply (and destroy, which is apply under the hood) changes real infrastructure.
+Worked with: T. Hasan Johnson
+Sources: Terraform Developer Docs
+Doc Link: https://developer.hashicorp.com/terraform/cli/commands/init
+https://developer.hashicorp.com/terraform/cli/commands/plan
+https://developer.hashicorp.com/terraform/cli/commands/apply
+https://developer.hashicorp.com/terraform/cli/commands/dsetroy
+
+
+Q3: What is a provider? Where is it configured in the class 5 files, and what does version = "~> 3.0" mean?
+Answer: A provider is the plugin between Terraform and a specific cloud platform's API; the AWS provider translates HCL like aws_vpc and aws_subnet into AWS API calls. In the class 5 files it's typically configured in the terraform { required_providers { aws = { ... } } } block, or in older syntax inside provider "aws" { version = ... }. 
+~> 3.0 is a pessimistic constraint meaning it allows 3.x patch versions (like 3.1, 3.5) but won't jump to 4.0, because major version upgrades may contain breaking changes.
+Worked with: T. Hasan Johnson 
+Sources: Terraform Developer Docs
+Doc Link: https://developer.hashicorp.com/terraform/language/providers 
+
+
+
+Q4: What is Terraform state? What's in it, and why must it never go in a public Git repo?
+Answer: State is the log of everything you've done. Never put it in a repo because it has secrets like keys. 
+Worked with: Self
+Sources: Terraform Developer Docs 
+Doc link (Terraform developer docs or AWS provider docs):  https://developer.hashicorp.com/terraform/language/state
+
+Q5: Why move state to a remote backend like S3? 
+What do bucket versioning and use_lockfile each protect you from?
+Answer: Sending state to an s3 allows you to securely store the file but also version it so you can recvoer it in case it gets corrupted or one version accidentally gets deleted. 
+Worked with: Self
+Sources: Terraform Developer Docs 
+Doc link (Terraform developer docs or AWS provider docs): https://developer.hashicorp.com/terraform/language/backend/s3
+
+
+Q6: You rename aws_vpc.app1 to aws_vpc.run01 and run terraform plan. 
+What does the plan show, and why? How could you rename it without destroying anything?
+Answer: The plan shows destroy aws_vpc.app1 then create aws_vpc.run01, because Terraform treats an address change as "the old resource is gone and a new one is wanted," and the VPC ID would change, so it plans delete-and-recreate. There are two lossless ways to rename: add a moved block with from = aws_vpc.app1 and to = aws_vpc.run01, and Terraform renames the address in state without touching real resources; or after changing the code, run terraform state mv aws_vpc.app1 aws_vpc.run01 to sync state manually.
+Worked with: Self 
+Sources: Terraform Developer Docs 
+Doc link (Terraform developer docs or AWS provider docs): https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
+
+
+Q7: How does Terraform know to create the VPC before the subnets? Why does 4-NAT.tf still need depends_on?
+Answer: Terraform knows to create the VPC first because of dependencies. The subnet references the ID, which creates VPCs, which allows Terraform to finish the VPC before creating subnets. The NAT gateway file needs depends_on because it can't be created without subnets first. 
+Worked with: Self 
+Sources: Terraform Developer Docs 
+Doc link (Terraform developer docs or AWS provider docs): https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on
+
+
+Q8: What's the difference between terraform plan + terraform apply, and terraform plan -out=FILE + terraform apply FILE? 
+Why does change control (BAM_9.4) depend on the second way?
+Answer: terraform plan without -out just shows you a plan, and terraform apply recalculates before executing; if someone changes code or cloud resources in between, what actually runs may not be the plan you reviewed. 
+plan -out=FILE freezes the plan into a file, and apply FILE executes exactly that file, so what was reviewed is what runs. Change control (like BAM_9.4) depends on the second way because the thing being approved must be an immutable plan artifact: archive plan.tfplan in the PR, and after merge apply that same file, so you can prove "what went live is what was approved."
+Worked with: T. Hasan Johnson 
+Sources: Terraform Developer Docs 
+Doc link (Terraform developer docs or AWS provider docs): https://developer.hashicorp.com/terraform/cli/commands/plan#out
+
+
+Q9: A teammate changes a route table in the console. 
+What will your next terraform plan show? What is that called, and how should the team handle it?
+Answer: This is state drift. This happens when the real-world resources don't match the planned resources. Terraform will delete the current assets and replace them with the new ones. 
+Worked with: T. Hasan Johnson
+Sources: Terraform Developer Docs 
+Doc link (Terraform developer docs or AWS provider docs):  https://developer.hashicorp.com/terraform/language/state
+
+
+Q10: Design: you need the same network for dev, staging, and prod — without copy-pasting files three times. 
+How would you structure it? Compare at least two approaches and their trade-offs.
+Answer: You can do a .tfvars for dev, staging, and prod--one each. You would then create dependencies for the network so that it is created in each one regardless of the specific file. All .tfvars files would connect to the main.tf and backend.tf files. 
+The other approach is to do one directory per module, so a dev, staging, and prod, each with a main.tf and backend.tf. The tradeoff of the first option is that you would still have to be careful with the state file.
+The tradeoff of the second approach is you sitll have to do some copying. 
+Worked with: Self 
+Sources: Terraform Developer Docs 
+Doc link (Terraform developer docs or AWS provider docs): https://developer.hashicorp.com/terraform/language/modules/develop/structure
+
+
+Q11: Resilience vs. cost: the class network has one NAT gateway, in eu-west-1a. 
+What happens to the private subnets in 1b and 1c if 1a fails? 
+How would you change the Terraform to fix it, what would the plan show, and what would it cost?
+Answer: AWS documentation states explicitly: if resources in multiple Availability Zones share a single NAT gateway and the AZ where that NAT gateway resides goes down, resources in the other AZs lose internet access. 
+The private subnets in 1b and 1c have a 0.0.0.0/0 route pointing to the NAT gateway in 1a; when 1a fails, those subnets have no outbound path. 
+The fix is to create one NAT gateway per AZ, each with its own Elastic IP in that AZ, and configure one private route table per AZ whose default route points to the NAT gateway in the same AZ. 
+The plan would show two new aws_nat_gateway resources (for 1b and 1c), two new aws_eip allocations, two new aws_route_table resources, and association changes moving the 1b/1c private subnets to their respective AZ-local route tables. 
+On cost, AWS charges per NAT Gateway-hour plus per-GB data processing; going from one NAT gateway to three roughly triples the hourly fixed charge (for example, at $0.045/hour per NAT gateway, three NAT gateways cost $0.135/hour). 
+Worked with: T. Hasan Johnson 
+Sources: Terraform Developer Docs 
+Doc link (Terraform developer docs or AWS provider docs): https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/nat_gateway
+
+
+
+
+Q12: Incident: terraform apply fails halfway — the NAT gateway was created, but the route tables 
+weren't. What state is your infrastructure in? What do you do next, and what must you never do?
+Answer: The infrastructure is in an invalid state because Terraform did a partial apply. 
+I have to fix the error that caused a crash, which is likely due to permissions, quotas, or CIDR conflicts, then re-run terraform plan and apply. 
+I should never manually add the missing sources (this can cause further conflicts or duplications) and I should never roll back the state file to before apply (it loses record of resources but doesn't delete those resources, creating even more conflicts).
+Worked with: Self
+Sources: Terraform Developer Docs 
+Doc link (Terraform developer docs or AWS provider docs): https://developer.hashicorp.com/terraform/cli/commands/apply

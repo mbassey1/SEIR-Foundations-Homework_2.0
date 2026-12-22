@@ -1,0 +1,390 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+  - destroy
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_eip.run07-nat will be destroyed
+  # (because aws_eip.run07-nat is not in configuration)
+  - resource "aws_eip" "run07-nat" {
+      - allocation_id            = "eipalloc-0fc26361a4f11e1d6" -> null
+      - association_id           = "eipassoc-062538747e29ed113" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-0fc26361a4f11e1d6" -> null
+      - network_border_group     = "us-east-1" -> null
+      - network_interface        = "eni-0ba504b2d92934015" -> null
+      - private_dns              = "ip-10-202-1-240.ec2.internal" -> null
+      - private_ip               = "10.202.1.240" -> null
+      - public_dns               = "ec2-52-86-237-206.compute-1.amazonaws.com" -> null
+      - public_ip                = "52.86.237.206" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - tags                     = {
+          - "Name" = "run07-nat"
+        } -> null
+      - tags_all                 = {
+          - "Name" = "run07-nat"
+        } -> null
+      - vpc                      = true -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_eip.run08-nat will be created
+  + resource "aws_eip" "run08-nat" {
+      + allocation_id        = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = (known after apply)
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + tags                 = {
+          + "Name" = "run08-nat"
+        }
+      + tags_all             = {
+          + "Name" = "run08-nat"
+        }
+      + vpc                  = true
+    }
+
+  # aws_internet_gateway.igw will be updated in-place
+  ~ resource "aws_internet_gateway" "igw" {
+        id       = "igw-0b300ce46546fd56c"
+      ~ tags     = {
+          ~ "Name"    = "run07_IG" -> "run08_IG"
+            "Owner"   = "Pain"
+            "Planet"  = "Musafar"
+          ~ "Service" = "run07" -> "run08"
+        }
+      ~ tags_all = {
+          ~ "Name"    = "run07_IG" -> "run08_IG"
+          ~ "Service" = "run07" -> "run08"
+            # (2 unchanged elements hidden)
+        }
+      ~ vpc_id   = "vpc-0d84eaa7728dee361" -> (known after apply)
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_nat_gateway.run07-nat will be destroyed
+  # (because aws_nat_gateway.run07-nat is not in configuration)
+  - resource "aws_nat_gateway" "run07-nat" {
+      - allocation_id        = "eipalloc-0fc26361a4f11e1d6" -> null
+      - connectivity_type    = "public" -> null
+      - id                   = "nat-0a5efa3300b9924a7" -> null
+      - network_interface_id = "eni-0ba504b2d92934015" -> null
+      - private_ip           = "10.202.1.240" -> null
+      - public_ip            = "52.86.237.206" -> null
+      - subnet_id            = "subnet-04cb8bf4d17f9030d" -> null
+      - tags                 = {
+          - "Name" = "run07-nat"
+        } -> null
+      - tags_all             = {
+          - "Name" = "run07-nat"
+        } -> null
+    }
+
+  # aws_nat_gateway.run08-nat will be created
+  + resource "aws_nat_gateway" "run08-nat" {
+      + allocation_id        = (known after apply)
+      + connectivity_type    = "public"
+      + id                   = (known after apply)
+      + network_interface_id = (known after apply)
+      + private_ip           = (known after apply)
+      + public_ip            = (known after apply)
+      + subnet_id            = (known after apply)
+      + tags                 = {
+          + "Name" = "run08-nat"
+        }
+      + tags_all             = {
+          + "Name" = "run08-nat"
+        }
+    }
+
+  # aws_route_table.private must be replaced
+-/+ resource "aws_route_table" "private" {
+      ~ arn              = "arn:aws:ec2:us-east-1:568098465750:route-table/rtb-09ad7241b34fe30c1" -> (known after apply)
+      ~ id               = "rtb-09ad7241b34fe30c1" -> (known after apply)
+      ~ owner_id         = "568098465750" -> (known after apply)
+      ~ propagating_vgws = [] -> (known after apply)
+      ~ route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-0a5efa3300b9924a7"
+                # (11 unchanged attributes hidden)
+            },
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + nat_gateway_id             = (known after apply)
+                # (11 unchanged attributes hidden)
+            },
+        ]
+        tags             = {
+            "Name" = "private"
+        }
+      ~ vpc_id           = "vpc-0d84eaa7728dee361" -> (known after apply) # forces replacement
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table.public must be replaced
+-/+ resource "aws_route_table" "public" {
+      ~ arn              = "arn:aws:ec2:us-east-1:568098465750:route-table/rtb-0c7a79f0a106c12c2" -> (known after apply)
+      ~ id               = "rtb-0c7a79f0a106c12c2" -> (known after apply)
+      ~ owner_id         = "568098465750" -> (known after apply)
+      ~ propagating_vgws = [] -> (known after apply)
+        tags             = {
+            "Name" = "public"
+        }
+      ~ vpc_id           = "vpc-0d84eaa7728dee361" -> (known after apply) # forces replacement
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_route_table_association.private-us-east-1a must be replaced
+-/+ resource "aws_route_table_association" "private-us-east-1a" {
+      ~ id             = "rtbassoc-045fe2f19d2c39a2c" -> (known after apply)
+      ~ route_table_id = "rtb-09ad7241b34fe30c1" -> (known after apply)
+      ~ subnet_id      = "subnet-05998c4c42611289c" -> (known after apply) # forces replacement
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.private-us-east-1b must be replaced
+-/+ resource "aws_route_table_association" "private-us-east-1b" {
+      ~ id             = "rtbassoc-0255df12618bf9c94" -> (known after apply)
+      ~ route_table_id = "rtb-09ad7241b34fe30c1" -> (known after apply)
+      ~ subnet_id      = "subnet-0a812fa81c85ca1c0" -> (known after apply) # forces replacement
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.private-us-east-1c must be replaced
+-/+ resource "aws_route_table_association" "private-us-east-1c" {
+      ~ id             = "rtbassoc-0816fb2b97b509d1e" -> (known after apply)
+      ~ route_table_id = "rtb-09ad7241b34fe30c1" -> (known after apply)
+      ~ subnet_id      = "subnet-0ed48060b3b7520f0" -> (known after apply) # forces replacement
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public-us-east-1a must be replaced
+-/+ resource "aws_route_table_association" "public-us-east-1a" {
+      ~ id             = "rtbassoc-028a3aa809b313e30" -> (known after apply)
+      ~ route_table_id = "rtb-0c7a79f0a106c12c2" -> (known after apply)
+      ~ subnet_id      = "subnet-04cb8bf4d17f9030d" -> (known after apply) # forces replacement
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public-us-east-1b must be replaced
+-/+ resource "aws_route_table_association" "public-us-east-1b" {
+      ~ id             = "rtbassoc-063362d7286c9a986" -> (known after apply)
+      ~ route_table_id = "rtb-0c7a79f0a106c12c2" -> (known after apply)
+      ~ subnet_id      = "subnet-002b57a19b77b534a" -> (known after apply) # forces replacement
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public-us-east-1c must be replaced
+-/+ resource "aws_route_table_association" "public-us-east-1c" {
+      ~ id             = "rtbassoc-0027120c7c19528a0" -> (known after apply)
+      ~ route_table_id = "rtb-0c7a79f0a106c12c2" -> (known after apply)
+      ~ subnet_id      = "subnet-019882f32c7ed4ac7" -> (known after apply) # forces replacement
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.private-us-east-1a must be replaced
+-/+ resource "aws_subnet" "private-us-east-1a" {
+      ~ arn                                            = "arn:aws:ec2:us-east-1:568098465750:subnet/subnet-05998c4c42611289c" -> (known after apply)
+      ~ availability_zone_id                           = "use1-az1" -> (known after apply)
+      ~ cidr_block                                     = "10.202.11.0/24" -> "10.203.11.0/24" # forces replacement
+      ~ id                                             = "subnet-05998c4c42611289c" -> (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      - map_customer_owned_ip_on_launch                = false -> null
+      ~ owner_id                                       = "568098465750" -> (known after apply)
+      ~ private_dns_hostname_type_on_launch            = "ip-name" -> (known after apply)
+        tags                                           = {
+            "Name"    = "private-us-east-1a"
+            "Owner"   = "Luke"
+            "Planet"  = "Musafar"
+            "Service" = "run03"
+        }
+      ~ vpc_id                                         = "vpc-0d84eaa7728dee361" -> (known after apply) # forces replacement
+        # (11 unchanged attributes hidden)
+    }
+
+  # aws_subnet.private-us-east-1b must be replaced
+-/+ resource "aws_subnet" "private-us-east-1b" {
+      ~ arn                                            = "arn:aws:ec2:us-east-1:568098465750:subnet/subnet-0a812fa81c85ca1c0" -> (known after apply)
+      ~ availability_zone_id                           = "use1-az2" -> (known after apply)
+      ~ cidr_block                                     = "10.202.12.0/24" -> "10.203.12.0/24" # forces replacement
+      ~ id                                             = "subnet-0a812fa81c85ca1c0" -> (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      - map_customer_owned_ip_on_launch                = false -> null
+      ~ owner_id                                       = "568098465750" -> (known after apply)
+      ~ private_dns_hostname_type_on_launch            = "ip-name" -> (known after apply)
+        tags                                           = {
+            "Name"    = "private-us-east-1b"
+            "Owner"   = "Luke"
+            "Planet"  = "Musafar"
+            "Service" = "run03"
+        }
+      ~ vpc_id                                         = "vpc-0d84eaa7728dee361" -> (known after apply) # forces replacement
+        # (11 unchanged attributes hidden)
+    }
+
+  # aws_subnet.private-us-east-1c must be replaced
+-/+ resource "aws_subnet" "private-us-east-1c" {
+      ~ arn                                            = "arn:aws:ec2:us-east-1:568098465750:subnet/subnet-0ed48060b3b7520f0" -> (known after apply)
+      ~ availability_zone_id                           = "use1-az4" -> (known after apply)
+      ~ cidr_block                                     = "10.202.13.0/24" -> "10.203.13.0/24" # forces replacement
+      ~ id                                             = "subnet-0ed48060b3b7520f0" -> (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      - map_customer_owned_ip_on_launch                = false -> null
+      ~ owner_id                                       = "568098465750" -> (known after apply)
+      ~ private_dns_hostname_type_on_launch            = "ip-name" -> (known after apply)
+        tags                                           = {
+            "Name"    = "private-us-east-1c"
+            "Owner"   = "Pain"
+            "Planet"  = "Musafar"
+            "Service" = "run03"
+        }
+      ~ vpc_id                                         = "vpc-0d84eaa7728dee361" -> (known after apply) # forces replacement
+        # (11 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public-us-east-1a must be replaced
+-/+ resource "aws_subnet" "public-us-east-1a" {
+      ~ arn                                            = "arn:aws:ec2:us-east-1:568098465750:subnet/subnet-04cb8bf4d17f9030d" -> (known after apply)
+      ~ availability_zone_id                           = "use1-az1" -> (known after apply)
+      ~ cidr_block                                     = "10.202.1.0/24" -> "10.203.1.0/24" # forces replacement
+      ~ id                                             = "subnet-04cb8bf4d17f9030d" -> (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      - map_customer_owned_ip_on_launch                = false -> null
+      ~ owner_id                                       = "568098465750" -> (known after apply)
+      ~ private_dns_hostname_type_on_launch            = "ip-name" -> (known after apply)
+        tags                                           = {
+            "Name"    = "public-us-east-1a"
+            "Owner"   = "Luke"
+            "Planet"  = "Musafar"
+            "Service" = "run03"
+        }
+      ~ vpc_id                                         = "vpc-0d84eaa7728dee361" -> (known after apply) # forces replacement
+        # (11 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public-us-east-1b must be replaced
+-/+ resource "aws_subnet" "public-us-east-1b" {
+      ~ arn                                            = "arn:aws:ec2:us-east-1:568098465750:subnet/subnet-002b57a19b77b534a" -> (known after apply)
+      ~ availability_zone_id                           = "use1-az2" -> (known after apply)
+      ~ cidr_block                                     = "10.202.2.0/24" -> "10.203.2.0/24" # forces replacement
+      ~ id                                             = "subnet-002b57a19b77b534a" -> (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      - map_customer_owned_ip_on_launch                = false -> null
+      ~ owner_id                                       = "568098465750" -> (known after apply)
+      ~ private_dns_hostname_type_on_launch            = "ip-name" -> (known after apply)
+        tags                                           = {
+            "Name"    = "public-us-east-1b"
+            "Owner"   = "Luke"
+            "Planet"  = "Musafar"
+            "Service" = "run03"
+        }
+      ~ vpc_id                                         = "vpc-0d84eaa7728dee361" -> (known after apply) # forces replacement
+        # (11 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public-us-east-1c must be replaced
+-/+ resource "aws_subnet" "public-us-east-1c" {
+      ~ arn                                            = "arn:aws:ec2:us-east-1:568098465750:subnet/subnet-019882f32c7ed4ac7" -> (known after apply)
+      ~ availability_zone_id                           = "use1-az4" -> (known after apply)
+      ~ cidr_block                                     = "10.202.3.0/24" -> "10.203.3.0/24" # forces replacement
+      ~ id                                             = "subnet-019882f32c7ed4ac7" -> (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      - map_customer_owned_ip_on_launch                = false -> null
+      ~ owner_id                                       = "568098465750" -> (known after apply)
+      ~ private_dns_hostname_type_on_launch            = "ip-name" -> (known after apply)
+        tags                                           = {
+            "Name"    = "public-us-east-1c"
+            "Owner"   = "Luke"
+            "Planet"  = "Musafar"
+            "Service" = "run03"
+        }
+      ~ vpc_id                                         = "vpc-0d84eaa7728dee361" -> (known after apply) # forces replacement
+        # (11 unchanged attributes hidden)
+    }
+
+  # aws_vpc.run07 will be destroyed
+  # (because aws_vpc.run07 is not in configuration)
+  - resource "aws_vpc" "run07" {
+      - arn                                  = "arn:aws:ec2:us-east-1:568098465750:vpc/vpc-0d84eaa7728dee361" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.202.0.0/16" -> null
+      - default_network_acl_id               = "acl-079f197810a2294bd" -> null
+      - default_route_table_id               = "rtb-0f0fd204f598173d2" -> null
+      - default_security_group_id            = "sg-01e7ac2215fcb657f" -> null
+      - dhcp_options_id                      = "dopt-063fc74a9ba46e679" -> null
+      - enable_classiclink                   = false -> null
+      - enable_classiclink_dns_support       = false -> null
+      - enable_dns_hostnames                 = false -> null
+      - enable_dns_support                   = true -> null
+      - id                                   = "vpc-0d84eaa7728dee361" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0f0fd204f598173d2" -> null
+      - owner_id                             = "568098465750" -> null
+      - tags                                 = {
+          - "City"    = "Hidden Rain Village"
+          - "Name"    = "run07"
+          - "Owner"   = "Pain"
+          - "Planet"  = "Konoha"
+          - "Service" = "run07"
+        } -> null
+      - tags_all                             = {
+          - "City"    = "Hidden Rain Village"
+          - "Name"    = "run07"
+          - "Owner"   = "Pain"
+          - "Planet"  = "Konoha"
+          - "Service" = "run07"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc.run08 will be created
+  + resource "aws_vpc" "run08" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.203.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_classiclink                   = (known after apply)
+      + enable_classiclink_dns_support       = (known after apply)
+      + enable_dns_hostnames                 = (known after apply)
+      + enable_dns_support                   = true
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + owner_id                             = (known after apply)
+      + tags                                 = {
+          + "City"    = "Hidden Rain Village"
+          + "Name"    = "run08"
+          + "Owner"   = "Pain"
+          + "Planet"  = "Konoha"
+          + "Service" = "run08"
+        }
+      + tags_all                             = {
+          + "City"    = "Hidden Rain Village"
+          + "Name"    = "run08"
+          + "Owner"   = "Pain"
+          + "Planet"  = "Konoha"
+          + "Service" = "run08"
+        }
+    }
+
+Plan: 17 to add, 1 to change, 17 to destroy.
